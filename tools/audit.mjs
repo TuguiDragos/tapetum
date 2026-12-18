@@ -214,24 +214,14 @@ for (const f of FAMILIES) note(changelog.includes(`**${f.label}**`), `CHANGELOG 
 
 const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
 note(readme.includes(`&nbsp;${pkg.displayName}\n</h1>`), `the README title is not ${pkg.displayName}`);
-const { SHOTS } = await import('./stories.mjs');
 for (const f of FAMILIES) {
   note(readme.includes(`### ${f.label}\n`), `README has no section for ${f.label}`);
   note(readme.includes(`\`Tapetum ${f.label}\``), `README has no colour table for ${f.label}`);
-  for (const v of SHOTS[f.id] || []) {
-    const img = `tapetum-${f.id}-${v}.png`;
-    note(readme.includes(img), `README does not show the screenshot ${img}`);
-    note(fs.existsSync(path.join(ROOT, 'readme-assets', img)), `screenshot ${img} is missing`);
-  }
 }
 for (const g of ['tapetum-all-themes-dark.gif', 'tapetum-all-themes-light.gif']) {
   note(readme.includes(g), `README does not include ${g}`);
   note(fs.existsSync(path.join(ROOT, 'readme-assets', g)), `${g} is missing`);
 }
-const gifPos = Math.min(readme.indexOf('tapetum-all-themes-dark.gif'), readme.indexOf('tapetum-all-themes-light.gif'));
-// the comparison of the schemes sits in their own section, after the tour
-const lastShot = Math.max(...FAMILIES.flatMap((f) => (SHOTS[f.id] || []).map((v) => readme.lastIndexOf(`tapetum-${f.id}-${v}.png`))));
-note(gifPos > lastShot, 'the gifs must come after every family screenshot, so the page reads before they load');
 for (const s of ['grammar', 'provenance', 'borrow', 'effect', 'signal', 'tone'])
   note(readme.includes(`tapetum-scheme-${s}.png`), `README does not compare the ${s} scheme on the same code as the others`);
 note(!/-palette\.png/.test(readme), 'README still refers to the palette strips');

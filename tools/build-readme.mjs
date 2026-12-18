@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FAMILIES } from './palettes.mjs';
 import { contrast, deltaE } from './color.mjs';
-import { STORIES, SOURCES, SHOTS, README_ORDER } from './stories.mjs';
+import { STORIES, SOURCES } from './stories.mjs';
 import { leftUnset } from './unset.mjs';
 import { FORK_KEYS } from './forks.mjs';
 
@@ -15,9 +15,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
 const VARIANTS = ['dark', 'light', 'hcDark', 'hcLight'];
 const THEME_COUNT = FAMILIES.reduce((n, f) => n + VARIANTS.filter((k) => f[k]).length, 0);
 const HC = FAMILIES.filter((f) => f.hcDark || f.hcLight);
-const SHOWN = README_ORDER.map((id) => FAMILIES.find((f) => f.id === id)).filter(Boolean);
-const REST = FAMILIES.filter((f) => !README_ORDER.includes(f.id)).sort((a, b) => a.label.localeCompare(b.label));
-const ORDERED = [...SHOWN, ...REST];
+const ORDERED = [...FAMILIES].sort((a, b) => a.label.localeCompare(b.label));
 const DARK_COUNT = FAMILIES.filter((f) => f.dark).length;
 const HUE_ROLES = ['keyword', 'func', 'string', 'type', 'number', 'tag'];
 let closest = 99;
@@ -38,7 +36,6 @@ const UNSET_REGULAR = leftUnset('vs-dark').size;
 const UNSET_HC = leftUnset('hc-black').size;
 const LOWEST = Math.min(...FAMILIES.flatMap((f) => VARIANTS.filter((v) => f[v])
   .flatMap((v) => [...HUE_ROLES, 'comment'].map((r) => contrast(f[v][r], f[v].bg))))).toFixed(2);
-if (ORDERED.length !== FAMILIES.length) throw new Error('the README order does not cover every family');
 
 const SCHEME = {
   grammar: 'grammar', provenance: 'provenance', borrow: 'borrow',
@@ -57,9 +54,6 @@ const ROWS = [
 ];
 
 function family(fam) {
-  const shots = (SHOTS[fam.id] || [])
-    .map((v) => `<p align="center"><img src="${RAW}/tapetum-${fam.id}-${v}.png" alt="${fam.label}${v === 'light' ? ' Light' : ''}" width="900" /></p>`)
-    .join('\n');
   const cols = VARIANTS.filter((v) => fam[v]);
   const head = `| | ${cols.map((v) => `\`Tapetum ${fam.label}${{ dark: '', light: ' Light', hcDark: ' High Contrast', hcLight: ' High Contrast Light' }[v]}\``).join(' | ')} |`;
   const sep = `| --- | ${cols.map(() => '---').join(' | ')} |`;
@@ -70,14 +64,18 @@ function family(fam) {
     ? `\n| nesting depth | ${cols.map((v) => (fam[v].depth || []).map((d) => `\`${d}\``).join(' ') || '-').join(' | ')} |`
     : '';
   const scheme = fam.scheme && fam.scheme !== 'grammar' ? ' &nbsp;<code>' + SCHEME[fam.scheme] + '</code> scheme' : '';
+  const story = STORIES[fam.id].trim();
+  const cut = story.search(/[.!?]\s+(?=[A-Z0-9`*_])/);
+  const lead = cut < 0 ? story : story.slice(0, cut + 1);
+  const more = cut < 0 ? '' : `${story.slice(cut + 1).trim()}\n\n`;
   return `### ${fam.label}
 
-${shots ? shots + '\n\n' : ''}${STORIES[fam.id].trim()}
+${lead}
 
 <details>
 <summary>${SOURCES[fam.id]}${scheme}</summary>
 
-${head}
+${more}${head}
 ${sep}
 ${rows}${depth}
 ${slots ? `\nThe ${SCHEME[fam.scheme]} scheme decides what each slot paints, so a slot's name is not the role it colours here.\n` : ''}
@@ -177,7 +175,7 @@ const md = `<h1 align="center">
 ${downloads}
 
 <p align="center">
-  <b>${THEME_COUNT} themes for VS Code and Open VSX, drawn from things that actually make colour.</b>
+  <b>${THEME_COUNT} dark and light themes for VS Code and Open VSX, drawn from things that actually make colour.</b>
 </p>
 
 ---
@@ -194,11 +192,27 @@ structure, and no 2 of them look alike.
 You also spend your nights looking at light. This is a collection of ways to
 throw it back: ${FAMILIES.length} families, each in a dark and a light variant, plus ${HC.length === 1 ? 'a high contrast pair' : HC.length + ' high contrast pairs'} for ${HC.map((f) => f.label).join(' and ')}.
 
+## Install
+
+\`\`\`bash
+code --install-extension tuguidragos.tapetum
+\`\`\`
+
+Or from [the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=tuguidragos.tapetum),
+or [Open VSX](https://open-vsx.org/extension/tuguidragos/tapetum), the gallery
+VSCodium, Kiro, Trae, Antigravity and code-server install from, and Positron
+through its mirror. Cursor and Devin run galleries of their own.
+
+Press \`Cmd K\` then \`Cmd T\`, or \`Ctrl K\` then \`Ctrl T\` on Windows and Linux, and
+type a family name to filter. Every family is \`Tapetum <Family>\` for the dark
+variant and \`Tapetum <Family> Light\` for the light one.
+
+When the system asks for high contrast, VS Code switches to a high contrast theme
+of its own. To keep Tapetum, set \`workbench.preferredHighContrastColorTheme\` to
+\`Tapetum ${HC[0].label} High Contrast\` and \`workbench.preferredHighContrastLightColorTheme\`
+to \`Tapetum ${HC[0].label} High Contrast Light\`.
+
 ## Families
-
-${SHOWN.map(family).join('\n\n')}
-
-### A quick tour of all ${THEME_COUNT}
 
 Every theme in the collection, applied live while scrolling the picker.
 
@@ -217,7 +231,7 @@ on black is often unreadable on white, and the reverse holds just as firmly, so
 every light palette was placed by hand and measured on its own ground. Same
 families, same sources, different physics.
 
-${REST.map(family).join('\n\n')}
+${ORDERED.map(family).join('\n\n')}
 
 ## ${Object.keys(counts).length} ways of colouring code
 
@@ -252,6 +266,13 @@ Nothing at all. No hue in the code, only 6 tones plus weight and italic.
 
 <br>
 
+\`provenance\`, \`borrow\` and \`effect\` read your language server rather than the
+grammar, so open a real file rather than a scratch buffer the first time you try
+one.
+
+<details>
+<summary>What they read, and how Rust differs</summary>
+
 3 of these read your language server rather than the grammar. \`provenance\`,
 \`borrow\` and \`effect\` use the semantic tokens it emits, including the
 \`declaration\`, \`defaultLibrary\`, \`readonly\`, \`static\`, \`modification\` and
@@ -266,6 +287,8 @@ reads as a \`readonly\` one does in TypeScript, in \`borrow\` a \`&mut\` reads a
 borrowed parameter, in \`effect\` every \`unsafe\` operation burns, and in all 6
 schemes a Rust constant keeps the constant colour.
 
+</details>
+
 The same 5 lines in one family of each scheme, cut from VS Code with its
 TypeScript server running:
 
@@ -276,7 +299,62 @@ numbers and tags. Parameters and properties take the foreground colour and are
 told apart by italic instead, because a 7th saturated hue cannot be held away
 from the other 6 without washing all of them out.
 
+## Making one your own
+
+Any colour can be overridden per theme, without forking anything:
+
+\`\`\`jsonc
+{
+  "workbench.colorCustomizations": {
+    "[Tapetum Quantum]": {
+      "editor.background": "#080B14"
+    }
+  },
+  "editor.tokenColorCustomizations": {
+    "[Tapetum Quantum]": {
+      "comments": "#7580AD"
+    }
+  }
+}
+\`\`\`
+
+Italic carries meaning in 2 families, Borrow, where it marks a borrowed value,
+and Effect, which has no hue to spare, and everywhere else it marks comments,
+parameters, imports, decorators and a few more. To switch it off in all
+${THEME_COUNT} themes at once, paste this into your settings.
+
+<details>
+<summary>Italic off in all ${THEME_COUNT} themes</summary>
+
+VS Code matches a
+theme scope that ends in \`*\` against every theme whose name starts that way, so
+each of the ${ITALIC.schemes} schemes gets 1 entry for its own families, stating what
+stays once italic is gone: nothing, bold or underline. The ${ITALIC.scopes} scopes and
+${ITALIC.selectors} semantic selectors are read from the rules themselves, so the
+list stays complete when the rules change:
+
+\`\`\`jsonc
+${ITALIC.snippet}
+\`\`\`
+
+</details>
+
 ## How they are checked
+
+Every palette was placed by hand, and the measurements below catch what a person
+misses, on all ${THEME_COUNT} themes:
+
+- **Contrast.** Code clears 4.5 to 1 against its background, comments 4.0.
+  Interface text clears 4.5 on the surfaces VS Code paints it on.
+- **Separation.** No 2 coloured roles in a theme, and no 2 families, look alike.
+- **Coverage.** Every theme sets the ${KEY_COUNT} colour keys VS Code ${REGISTRY.vscode} registers,
+  the chat and agents surfaces included, except a few it reads as switches.
+- **Editors.** Every theme is checked on VS Code for macOS, Linux and Windows,
+  and on VSCodium, Cursor, Devin, code-server, Positron, Kiro, Trae,
+  Antigravity and Void.
+
+<details>
+<summary>How each check works</summary>
 
 Colour is a judgement call, so every palette here was placed by hand, and the
 interface colours follow from it by rules that measure them. An earlier
@@ -344,60 +422,16 @@ node tools/fork-check.mjs kiro <resources/app>   # the same checks, on another e
 node tools/live-check.mjs <editor> --vsix <file>   # every theme loaded in a running editor, value by value
 \`\`\`
 
-## Install
+</details>
 
-\`\`\`bash
-code --install-extension tuguidragos.tapetum
-\`\`\`
+---
 
-Or from [the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=tuguidragos.tapetum),
-or [Open VSX](https://open-vsx.org/extension/tuguidragos/tapetum), the gallery
-VSCodium, Kiro, Trae, Antigravity and code-server install from, and Positron
-through its mirror. Cursor and Devin run galleries of their own.
-
-Press \`Cmd K\` then \`Cmd T\`, or \`Ctrl K\` then \`Ctrl T\` on Windows and Linux, and
-type a family name to filter. Every family is \`Tapetum <Family>\` for the dark
-variant and \`Tapetum <Family> Light\` for the light one.
-
-When the system asks for high contrast, VS Code switches to a high contrast theme
-of its own. To keep Tapetum, set \`workbench.preferredHighContrastColorTheme\` to
-\`Tapetum ${HC[0].label} High Contrast\` and \`workbench.preferredHighContrastLightColorTheme\`
-to \`Tapetum ${HC[0].label} High Contrast Light\`.
-
-## Making one your own
-
-Any colour can be overridden per theme, without forking anything:
-
-\`\`\`jsonc
-{
-  "workbench.colorCustomizations": {
-    "[Tapetum Quantum]": {
-      "editor.background": "#080B14"
-    }
-  },
-  "editor.tokenColorCustomizations": {
-    "[Tapetum Quantum]": {
-      "comments": "#7580AD"
-    }
-  }
-}
-\`\`\`
-
-Italic carries meaning in 2 families, Borrow, where it marks a borrowed value,
-and Effect, which has no hue to spare, and everywhere else it marks comments,
-parameters, imports, decorators and a few more. To switch it off in all
-${THEME_COUNT} themes at once, paste this into your settings. VS Code matches a
-theme scope that ends in \`*\` against every theme whose name starts that way, so
-each of the ${ITALIC.schemes} schemes gets 1 entry for its own families, stating what
-stays once italic is gone: nothing, bold or underline. The ${ITALIC.scopes} scopes and
-${ITALIC.selectors} semantic selectors are read from the rules themselves, so the
-list stays complete when the rules change:
-
-\`\`\`jsonc
-${ITALIC.snippet}
-\`\`\`
-
+<p align="center">
+  <a href="https://github.com/TuguiDragos/tapetum/blob/main/CHANGELOG.md">Changelog</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/TuguiDragos/tapetum/issues">Issues</a>
+</p>
 `;
 
 fs.writeFileSync(path.join(ROOT, 'README.md'), md);
-console.log(`README written, ${md.split('\n').length} lines, ${FAMILIES.length} families, ${Object.keys(SHOTS).length} with screenshots`);
+console.log(`README written, ${md.split('\n').length} lines, ${FAMILIES.length} families`);

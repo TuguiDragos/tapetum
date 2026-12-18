@@ -1,16 +1,3 @@
-export const README_ORDER = [
-  'selenium', 'hadal', 'effect', 'dichroic', 'cochineal', 'aerogel',
-];
-
-export const SHOTS = {
-  selenium: ['dark', 'light'],
-  hadal: ['dark', 'light'],
-  effect: ['dark', 'light'],
-  dichroic: ['dark', 'light'],
-  cochineal: ['dark', 'light'],
-  aerogel: ['dark', 'light'],
-};
-
 export const STORIES = {
   quantum: `Heat a gas and it does not glow across the spectrum, it glows at a handful of
 exact wavelengths and nothing in between. Hydrogen gives you 4 visible lines,
