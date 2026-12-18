@@ -45,7 +45,6 @@ const SCHEME = {
   effect: 'effect', signal: 'signal', tone: 'tone',
 };
 
-// one family of each scheme, cut from VS Code on the same 5 lines of TypeScript with its server running, as the site shows them
 const COMPARED = [['grammar', 'selenium'], ['provenance', 'provenance'], ['borrow', 'borrow'], ['effect', 'effect'], ['signal', 'palimpsest'], ['tone', 'stratum']];
 const compared = COMPARED.map(([scheme, id]) => {
   const label = FAMILIES.find((f) => f.id === id).label;
@@ -359,9 +358,6 @@ through its mirror. Cursor and Devin run galleries of their own.
 Press \`Cmd K\` then \`Cmd T\`, or \`Ctrl K\` then \`Ctrl T\` on Windows and Linux, and
 type a family name to filter. Every family is \`Tapetum <Family>\` for the dark
 variant and \`Tapetum <Family> Light\` for the light one.
-
-If you would rather choose before you install, [tapetum.tuguidragos.com](https://tapetum.tuguidragos.com)
-previews all ${THEME_COUNT} in the browser, with screenshots from VS Code.
 
 When the system asks for high contrast, VS Code switches to a high contrast theme
 of its own. To keep Tapetum, set \`workbench.preferredHighContrastColorTheme\` to
