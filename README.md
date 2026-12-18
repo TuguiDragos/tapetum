@@ -35,7 +35,8 @@ code --install-extension tuguidragos.tapetum
 Or from [the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=tuguidragos.tapetum),
 or [Open VSX](https://open-vsx.org/extension/tuguidragos/tapetum), the gallery
 VSCodium, Kiro, Trae, Antigravity and code-server install from, and Positron
-through its mirror. Cursor and Devin run galleries of their own.
+through its mirror. Grok Build (formerly Cursor) and Devin (formerly Windsurf)
+run galleries of their own.
 
 Press `Cmd K` then `Cmd T`, or `Ctrl K` then `Ctrl T` on Windows and Linux, and
 type a family name to filter. Every family is `Tapetum <Family>` for the dark
@@ -1252,8 +1253,8 @@ misses, on all 58 themes:
 - **Coverage.** Every theme sets the 1010 colour keys VS Code 1.151.0 registers,
   the chat and agents surfaces included, except a few it reads as switches.
 - **Editors.** Every theme is checked on VS Code for macOS, Linux and Windows,
-  and on VSCodium, Cursor, Devin, code-server, Positron, Kiro, Trae,
-  Antigravity and Void.
+  and on VSCodium, Grok Build (formerly Cursor), Devin, code-server, Positron,
+  Kiro, Trae, Antigravity and Void.
 
 <details>
 <summary>How each check works</summary>
@@ -1272,7 +1273,7 @@ What a machine is good for is catching what a person misses. On all
 | **Contrast** | every syntax colour against its own background, and interface text against the surfaces VS Code's stylesheets pair it with. Syntax clears 4.5 to 1, and deprecated symbols, struck through, and comments 4.0, the lowest at 4.07; on the selection, also where a word, a snippet or a hovered symbol is marked on it, syntax and comments keep 3.0; interface text clears 4.5, descriptions 4.0, and text meant to recede, such as placeholders and inactive or disabled items, 3.0, and 4.5 in the high contrast themes; a link stands at least 12 dE from the text beside it |
 | **Separation** | CIEDE2000 between every pair of coloured roles, and between every pair of families, so no 2 look like each other |
 | **Coverage** | all 1010 colour keys VS Code 1.151.0 registers and has not deprecated, including the chat, agents, sessions window, inline edit and modern tab surfaces most themes leave to the defaults, except the ones VS Code reads as switches, 5 in the regular themes and 2 in the high contrast ones, which `tools/unset.mjs` lists with the reason |
-| **Editors** | verified one by one on the current VSCodium, Cursor, Devin (formerly Windsurf), code-server, Positron, Kiro, Trae and Antigravity, on the last Void build, and on the macOS, Linux and Windows builds of VS Code 1.151.0 |
+| **Editors** | verified one by one on the current VSCodium, Grok Build (formerly Cursor), Devin (formerly Windsurf), code-server, Positron, Kiro, Trae and Antigravity, on the last Void build, and on the macOS, Linux and Windows builds of VS Code 1.151.0 |
 
 None of that comes from a hand written list. `tools/extract-keys.mjs` reads the
 colour registry out of every window bundle of the installed editor, including the
@@ -1302,7 +1303,7 @@ build, extracts them anew and opens an issue when anything moved, so a new
 surface is noticed by a machine rather than by a person.
 
 The same measurements run against the other editors built on VS Code, and
-against the other platforms. The current VSCodium, Cursor, Devin, code-server,
+against the other platforms. The current VSCodium, Grok Build, Devin, code-server,
 Positron, Kiro, Trae and Antigravity builds, and the last build of Void, which was
 discontinued in 2025, were each read the same way,
 registry, stylesheets and derivations, and every theme checked on every one of

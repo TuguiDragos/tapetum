@@ -27,10 +27,10 @@ VS Code 1.151.0, identical on macOS, Linux and Windows, and every theme covers
 all 1010 keys it registers and has not deprecated, apart from those
 `tools/unset.mjs` leaves unset on purpose. The colour of a modified file in the
 changes list of the Agents window on a phone stays set for VSCodium, Positron,
-Devin and Kiro, which still paint it. Every theme was read again on the
-current VSCodium, Cursor, Devin, code-server, Positron, Kiro, Trae and
-Antigravity and on the last Void build, with 0 real problems on each; the 2
-keys VS Code Insiders 1.152 adds wait for the release that ships them.
+Devin and Kiro, which still paint it. Every theme was read again on the current
+VSCodium, Grok Build (formerly Cursor), Devin, code-server, Positron, Kiro,
+Trae and Antigravity and on the last Void build, with 0 real problems on each;
+the 2 keys VS Code Insiders 1.152 adds wait for the release that ships them.
 
 ### Changed
 
