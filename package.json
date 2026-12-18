@@ -1,7 +1,7 @@
 {
   "name": "tapetum",
   "displayName": "Tapetum Theme",
-  "description": "Palettes placed by hand, every colour measured on the surface it sits on. 58 themes in 28 families, dark and light, plus a high contrast pair.",
+  "description": "58 dark and light VS Code themes, every colour placed by hand and measured on the surface it sits on. 28 families, 6 ways of colouring code and a high contrast pair.",
   "version": "1.1.7",
   "publisher": "tuguidragos",
   "license": "MIT",
@@ -21,9 +21,13 @@
   "qna": "https://github.com/TuguiDragos/tapetum/issues",
   "keywords": [
     "theme",
+    "vscode-theme",
     "color-theme",
+    "colour-theme",
+    "color-scheme",
     "dark-theme",
     "light-theme",
+    "dark-mode",
     "editor-theme",
     "syntax-highlighting",
     "semantic-highlighting",
@@ -39,15 +43,11 @@
     "eye-strain",
     "vscodium",
     "cursor",
+    "grok-build",
     "windsurf",
-    "gitpod",
+    "devin",
     "open-vsx",
-    "italic",
-    "minimal",
-    "monochrome",
-    "spectrum",
-    "phosphor",
-    "emission"
+    "monochrome"
   ],
   "repository": {
     "type": "git",

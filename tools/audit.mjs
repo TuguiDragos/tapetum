@@ -240,7 +240,7 @@ note(!readme.includes('\u2014'), 'README contains an em dash');
 note(!/^##?\s*License/m.test(readme), 'README has a licence section');
 const imgs = [...readme.matchAll(/readme-assets\/([\w.-]+)/g)].map((m) => m[1]);
 for (const i of new Set(imgs)) note(fs.existsSync(path.join(ROOT, 'readme-assets', i)), `README links to a missing image: ${i}`);
-note(pkg.description.includes(`${declared.length} themes`), 'the manifest description does not say the right number of themes');
+note(new RegExp(`(^|\\D)${declared.length} [^.]*\\bthemes\\b`).test(pkg.description), 'the manifest description does not say the right number of themes');
 note(pkg.description.includes(`${FAMILIES.length} families`), 'the manifest description does not say the right number of families');
 
 
