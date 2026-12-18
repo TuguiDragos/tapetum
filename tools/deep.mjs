@@ -10,6 +10,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
 const load = (id, v) => JSON.parse(fs.readFileSync(path.join(ROOT, `themes/${id}-${v}.json`), 'utf8'));
 const isAlpha = (c) => parse(c).a < 1;
+const colorMix = (a, b, share, ground) => {
+  const x = parse(a), y = parse(b), w = x.a * share + y.a * (1 - share);
+  const rgb = ['r', 'g', 'b'].map((k) => Math.round((x[k] * x.a * share + y[k] * y.a * (1 - share)) / w).toString(16).padStart(2, '0')).join('');
+  return over(alpha('#' + rgb, w), ground);
+};
 const ANSI = ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White'];
 
 const OVERLAYS = ['editor.selectionBackground', 'editor.findMatchBackground', 'editor.findMatchHighlightBackground',
@@ -617,13 +622,30 @@ function analyse(fam, v) {
   // VS Code also draws focusBorder as an icon: the tunnel icon beside the chat input on a toolbar hover, the chevron of a prompt
   // timeline card on a hovered row, and the icon of the quota callout on color-mix(focusBorder 6%, editorWidget.background)
   {
-    const panes = ['sideBar.background', 'panel.background', 'editor.background'].map((s) => over(c[s], eb)), ring = parse(c.focusBorder), w = parse(c['editorWidget.background']);
-    const tint = ['r', 'g', 'b'].map((k) => (ring[k] * ring.a * 0.06 + w[k] * w.a * 0.94) / (ring.a * 0.06 + w.a * 0.94));
-    const callout = over(alpha('#' + tint.map((v) => Math.round(v).toString(16).padStart(2, '0')).join(''), ring.a * 0.06 + w.a * 0.94), over(c['editorWidget.background'], eb));
+    const panes = ['sideBar.background', 'panel.background', 'editor.background'].map((s) => over(c[s], eb));
+    const callout = colorMix(c.focusBorder, c['editorWidget.background'], 0.06, over(c['editorWidget.background'], eb));
     const grounds = [...panes.flatMap((p) => [p, over(c['input.background'], p)]).map((g) => over(c['toolbar.hoverBackground'], g)),
       ...panes.map((p) => over(c['list.hoverBackground'], p)), callout];
     const cr = Math.min(...grounds.map((g) => contrast(over(c.focusBorder, g), g)));
     if (cr < 3) bad('focus', `focusBorder as an icon on a toolbar hover, a hovered row or the quota callout at ${down(cr)}, under 3:1`);
+  }
+  {
+    const banner = colorMix(c['agentsCIBanner.border'], c['editorWidget.background'], 0.06, over(c['editorWidget.background'], eb));
+    const panes = ['editor.background', 'sideBar.background', 'panel.background'].map((s) => over(c[s], eb));
+    const buttons = ['agentsCIBanner.buttonBackground', 'agentsCIBanner.buttonHoverBackground'].map((k) => over(c[k], banner));
+    for (const [what, k, grounds, floor] of [
+      ['its text', 'foreground', [banner], 4.5],
+      ['its position among the banners', 'descriptionForeground', [banner], 4.5],
+      ['its icon', 'agentsCIBanner.iconForeground', [banner], 3],
+      ['its border, inside and on the panes around it', 'agentsCIBanner.border', [banner, ...panes], 3],
+      ['its primary button', 'agentsCIBanner.buttonBackground', [banner], 3],
+      ['the label of its primary button, hovered or not', 'agentsCIBanner.buttonForeground', buttons, 4.5],
+    ]) {
+      const cr = Math.min(...grounds.map((g) => contrast(over(c[k], g), g)));
+      if (cr < floor) bad('surface', `${k}, ${what}, on the banner of failing checks at ${down(cr)}, under ${floor}`);
+    }
+    const secondary = contrast(mix(banner, over(c.foreground, banner), 0.8), banner);
+    if (secondary < 4.5) bad('surface', `foreground at 80%, a secondary action on the banner of failing checks, at ${down(secondary)}, under 4.5`);
   }
   for (const k of [...SESSION_FRAMES, 'agentSessionNeedsInput.foreground']) for (const s of FOCUS_SURFACES) {
     const ground = isAlpha(c[s]) ? over(c[s], eb) : c[s];

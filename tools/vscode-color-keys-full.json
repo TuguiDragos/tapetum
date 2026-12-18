@@ -1,27 +1,27 @@
 {
- "vscode": "1.148.0",
+ "vscode": "1.151.0",
  "bundles": [
   {
    "file": "out/vs/sessions/sessions.desktop.main.js",
-   "registerFunction": "we",
-   "registrations": 912,
+   "registerFunction": "ke",
+   "registrations": 922,
    "deprecated": 11,
    "ansi": 16
   },
   {
    "file": "out/vs/workbench/workbench.desktop.main.js",
-   "registerFunction": "Ie",
-   "registrations": 980,
+   "registerFunction": "Ce",
+   "registrations": 992,
    "deprecated": 11,
    "ansi": 16
   }
  ],
  "counts": {
-  "registered": 1000,
+  "registered": 1010,
   "contributedByExtensions": 11,
-  "confirmedReal": 1011,
+  "confirmedReal": 1021,
   "deprecated": 11,
-  "microsoftThemes": 358
+  "microsoftThemes": 361
  },
  "confirmedReal": [
   "actionBar.toggledBackground",
@@ -61,6 +61,11 @@
   "agentsBadge.background",
   "agentsBadge.foreground",
   "agentsBottomPanel.border",
+  "agentsCIBanner.border",
+  "agentsCIBanner.buttonBackground",
+  "agentsCIBanner.buttonForeground",
+  "agentsCIBanner.buttonHoverBackground",
+  "agentsCIBanner.iconForeground",
   "agentsCard.border",
   "agentsChatInput.background",
   "agentsChatInput.border",
@@ -71,7 +76,6 @@
   "agentsGradient.tintColor",
   "agentsMobileDiff.addedForeground",
   "agentsMobileDiff.deletedForeground",
-  "agentsMobileDiff.modifiedForeground",
   "agentsNewSessionButton.background",
   "agentsNewSessionButton.border",
   "agentsNewSessionButton.foreground",
@@ -352,6 +356,7 @@
   "editorHoverWidget.border",
   "editorHoverWidget.foreground",
   "editorHoverWidget.highlightForeground",
+  "editorHoverWidget.linkForeground",
   "editorHoverWidget.statusBarBackground",
   "editorIndentGuide.activeBackground",
   "editorIndentGuide.activeBackground1",
@@ -638,6 +643,9 @@
   "modernEditorTab.selectedActionBackground",
   "modernPanel.border",
   "modernSash.gripForeground",
+  "modernSideBar.background",
+  "modernSideBar.border",
+  "modernSideBar.foreground",
   "modernTab.activeBackground",
   "modernTab.activeForeground",
   "modernTab.hoverBackground",
@@ -699,6 +707,7 @@
   "panelTitle.activeBorder",
   "panelTitle.activeForeground",
   "panelTitle.border",
+  "panelTitle.connectedTabsBorder",
   "panelTitle.inactiveForeground",
   "panelTitleBadge.background",
   "panelTitleBadge.foreground",
@@ -801,6 +810,7 @@
   "sideBarStickyScroll.shadow",
   "sideBarTitle.background",
   "sideBarTitle.border",
+  "sideBarTitle.connectedTabsBorder",
   "sideBarTitle.foreground",
   "sideBySideEditor.horizontalBorder",
   "sideBySideEditor.verticalBorder",

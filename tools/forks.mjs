@@ -55,6 +55,9 @@ const GROUPS = [
   { editor: 'Positron',
     why: 'a tooltip and the outline of a histogram that Positron 2026.09.1 still registers but no longer paints; set so that a build which paints them keeps the hover widget colours and the histogram outline',
     keys: ['positronToolTip.background', 'positronToolTip.border', 'positronDataExplorer.sparklineStroke'] },
+  { editor: 'VSCodium, Positron, Devin and Kiro',
+    why: 'the icon of a modified file in the changes list of the Agents window on a phone; VS Code 1.149 counts the added and removed lines there instead and dropped the key, while these editors, on older cores, still paint it, so it keeps the family modified colour',
+    keys: ['agentsMobileDiff.modifiedForeground'] },
 ];
 
 export const FORK_KEYS = GROUPS.flatMap((g) => g.keys.map((key) => ({ key, editor: g.editor, why: g.why })));

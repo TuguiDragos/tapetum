@@ -2,32 +2,32 @@
   {
     "fg": "button.foreground",
     "bg": "button.background",
-    "n": 58,
+    "n": 60,
     "sel": ".mtkoverflow"
   },
   {
     "fg": "foreground",
     "bg": "toolbar.hoverBackground",
-    "n": 46,
+    "n": 49,
     "sel": ".action-widget .chat-model-picker-tabbed .monaco-list-row .action-list-item-toolbar .actio"
   },
   {
     "fg": "badge.foreground",
     "bg": "badge.background",
-    "n": 38,
+    "n": 41,
     "sel": ".action-widget .monaco-list-row.action .action-item-badge"
-  },
-  {
-    "fg": "foreground",
-    "bg": "editorWidget.background",
-    "n": 30,
-    "sel": ".floating-menu-overlay-widget"
   },
   {
     "fg": "button.secondaryForeground",
     "bg": "button.secondaryBackground",
-    "n": 28,
+    "n": 32,
     "sel": ".monaco-button.default-colors.secondary"
+  },
+  {
+    "fg": "foreground",
+    "bg": "editorWidget.background",
+    "n": 32,
+    "sel": ".floating-menu-overlay-widget"
   },
   {
     "fg": "list.activeSelectionForeground",
@@ -36,28 +36,22 @@
     "sel": ".monaco-drag-image"
   },
   {
+    "fg": "input.foreground",
+    "bg": "input.background",
+    "n": 24,
+    "sel": ".action-widget .action-list-filter-input"
+  },
+  {
     "fg": "editorWidget.foreground",
     "bg": "editorWidget.background",
-    "n": 23,
+    "n": 24,
     "sel": ".monaco-editor .find-widget"
   },
   {
     "fg": "inputOption.activeForeground",
     "bg": "inputOption.activeBackground",
-    "n": 21,
+    "n": 22,
     "sel": ".viewpane-filter>.viewpane-filter-controls .monaco-action-bar .monaco-dropdown .action-lab"
-  },
-  {
-    "fg": "input.foreground",
-    "bg": "input.background",
-    "n": 19,
-    "sel": ".action-widget .action-list-filter-input"
-  },
-  {
-    "fg": "list.inactiveSelectionForeground",
-    "bg": "list.inactiveSelectionBackground",
-    "n": 17,
-    "sel": ".settings-editor>.settings-body .settings-tree-container .setting-item.setting-item-list ."
   },
   {
     "fg": "editorHoverWidget.foreground",
@@ -66,10 +60,22 @@
     "sel": ".monaco-editor .monaco-editor-overlaymessage .message"
   },
   {
+    "fg": "list.inactiveSelectionForeground",
+    "bg": "list.inactiveSelectionBackground",
+    "n": 16,
+    "sel": ".settings-editor>.settings-body .settings-tree-container .setting-item.setting-item-list ."
+  },
+  {
     "fg": "descriptionForeground",
     "bg": "editorWidget.background",
-    "n": 14,
+    "n": 16,
     "sel": ".interactive-session .chat-question-carousel-conversation-summary .chat-question-summary-o"
+  },
+  {
+    "fg": "list.hoverForeground",
+    "bg": "list.hoverBackground",
+    "n": 12,
+    "sel": ".action-widget .monaco-list .monaco-list-row.action.focused:not(.option-disabled)"
   },
   {
     "fg": "textPreformat.foreground",
@@ -84,16 +90,10 @@
     "sel": ".monaco-editor"
   },
   {
-    "fg": "descriptionForeground",
-    "bg": "toolbar.hoverBackground",
-    "n": 10,
-    "sel": ".chat-setup-dialog.sessions-welcome-dialog .chat-setup-dialog-footer>.sessions-sign-in-dia"
-  },
-  {
-    "fg": "inputValidation.errorForeground",
-    "bg": "inputValidation.errorBackground",
+    "fg": "keybindingLabel.foreground",
+    "bg": "keybindingLabel.background",
     "n": 9,
-    "sel": ".settings-editor>.settings-body .settings-tree-container .setting-item-contents .setting-i"
+    "sel": ".action-widget .monaco-list-row.action .monaco-keybinding>.monaco-keybinding-key"
   },
   {
     "fg": "foreground",
@@ -102,16 +102,28 @@
     "sel": ".chat-action-request .chat-action-request-message-toggle:hover"
   },
   {
-    "fg": "dropdown.foreground",
-    "bg": "dropdown.background",
+    "fg": "inputValidation.warningForeground",
+    "bg": "inputValidation.warningBackground",
     "n": 9,
-    "sel": ".ai-customization-management-editor .harness-dropdown-button"
+    "sel": ".chat-debug-wirelog-chip-pending"
   },
   {
-    "fg": "list.hoverForeground",
-    "bg": "list.hoverBackground",
+    "fg": "foreground",
+    "bg": "editor.background",
+    "n": 9,
+    "sel": ".screenshot-annotation-editor"
+  },
+  {
+    "fg": "menu.foreground",
+    "bg": "menu.background",
     "n": 8,
-    "sel": ".action-widget .monaco-list .monaco-list-row.action.focused:not(.option-disabled)"
+    "sel": ".action-widget"
+  },
+  {
+    "fg": "inputValidation.errorForeground",
+    "bg": "inputValidation.errorBackground",
+    "n": 8,
+    "sel": ".settings-editor>.settings-body .settings-tree-container .setting-item-contents .setting-i"
   },
   {
     "fg": "chat.slashCommandForeground",
@@ -126,12 +138,6 @@
     "sel": ".interactive-session .chat-editing-session .chat-editing-session-actions .monaco-button.se"
   },
   {
-    "fg": "keybindingLabel.foreground",
-    "bg": "keybindingLabel.background",
-    "n": 7,
-    "sel": ".action-widget .monaco-list-row.action .monaco-keybinding>.monaco-keybinding-key"
-  },
-  {
     "fg": "peekViewResult.selectionForeground",
     "bg": "peekViewResult.selectionBackground",
     "n": 7,
@@ -144,22 +150,22 @@
     "sel": ".part-grid-placeholder"
   },
   {
-    "fg": "inputValidation.warningForeground",
-    "bg": "inputValidation.warningBackground",
+    "fg": "dropdown.foreground",
+    "bg": "dropdown.background",
     "n": 7,
-    "sel": ".chat-debug-wirelog-chip-pending"
-  },
-  {
-    "fg": "foreground",
-    "bg": "editor.background",
-    "n": 7,
-    "sel": ".screenshot-annotation-editor"
+    "sel": ".artifact-details-card"
   },
   {
     "fg": "statusBarItem.errorForeground",
     "bg": "statusBarItem.errorBackground",
     "n": 6,
     "sel": ".monaco-workbench .part.statusbar>.items-container>.statusbar-item.error-kind"
+  },
+  {
+    "fg": "descriptionForeground",
+    "bg": "toolbar.hoverBackground",
+    "n": 6,
+    "sel": ".chat-setup-dialog.sessions-welcome-dialog .chat-setup-dialog-footer>.sessions-sign-in-dia"
   },
   {
     "fg": "radio.inactiveForeground",
@@ -180,6 +186,18 @@
     "sel": ".agent-status-pill .agent-status-input-area:hover"
   },
   {
+    "fg": "activityBarBadge.foreground",
+    "bg": "activityBarBadge.background",
+    "n": 5,
+    "sel": ".agents-window-graphic-badge"
+  },
+  {
+    "fg": "notifications.foreground",
+    "bg": "notifications.background",
+    "n": 5,
+    "sel": ".monaco-workbench .notifications-list-container"
+  },
+  {
     "fg": "diffEditor.unchangedRegionForeground",
     "bg": "diffEditor.unchangedRegionBackground",
     "n": 4,
@@ -190,12 +208,6 @@
     "bg": "list.hoverBackground",
     "n": 4,
     "sel": ".monaco-editor .diff-hidden-lines-disclosure .center:hover"
-  },
-  {
-    "fg": "menu.foreground",
-    "bg": "menu.background",
-    "n": 4,
-    "sel": ".action-widget"
   },
   {
     "fg": "foreground",
@@ -258,22 +270,16 @@
     "sel": ".monaco-editor .call-hierarchy .tree"
   },
   {
-    "fg": "notifications.foreground",
-    "bg": "notifications.background",
-    "n": 4,
-    "sel": ".monaco-workbench .notifications-list-container"
-  },
-  {
     "fg": "commandCenter.foreground",
     "bg": "commandCenter.background",
     "n": 4,
     "sel": ".monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.comma"
   },
   {
-    "fg": "activityBarBadge.foreground",
-    "bg": "activityBarBadge.background",
+    "fg": "tab.hoverForeground",
+    "bg": "tab.hoverBackground",
     "n": 4,
-    "sel": ".monaco-workbench .menu-activity-bar .menu-activity-bar-badge"
+    "sel": ".monaco-modal-editor-block .modal-editor-header .modal-editor-tab:hover"
   },
   {
     "fg": "agentsChatInput.foreground",
@@ -292,6 +298,18 @@
     "bg": "peekViewResult.background",
     "n": 3,
     "sel": ".monaco-editor .reference-zone-widget .ref-tree"
+  },
+  {
+    "fg": "modernSideBar.foreground",
+    "bg": "modernSideBar.background",
+    "n": 3,
+    "sel": ".monaco-workbench.modern-ui.floating-panels .part.sidebar"
+  },
+  {
+    "fg": "descriptionForeground",
+    "bg": "input.background",
+    "n": 3,
+    "sel": ".appearance-panel .appearance-hex-header.empty"
   },
   {
     "fg": "peekViewResult.fileForeground",
@@ -561,6 +579,18 @@
     "sel": ".post-update-widget .badge"
   },
   {
+    "fg": "tab.activeForeground",
+    "bg": "tab.activeBackground",
+    "n": 2,
+    "sel": ".monaco-modal-editor-block .modal-editor-header .modal-editor-tab.active"
+  },
+  {
+    "fg": "tab.inactiveForeground",
+    "bg": "tab.inactiveBackground",
+    "n": 2,
+    "sel": ".monaco-modal-editor-block .modal-editor-header .modal-editor-tab"
+  },
+  {
     "fg": "titleBar.activeForeground",
     "bg": "titleBar.activeBackground",
     "n": 2,
@@ -614,6 +644,18 @@
     "sel": ".issue-reporter-wizard .wizard-issue-guidance"
   },
   {
+    "fg": "editorGutter.commentGlyphForeground",
+    "bg": "editorGutter.commentRangeForeground",
+    "n": 2,
+    "sel": ".monaco-editor .line-numbers.agent-feedback-glyph.line-hover:before"
+  },
+  {
+    "fg": "foreground",
+    "bg": "agentFeedbackEditorWidget.background",
+    "n": 2,
+    "sel": ".agent-feedback-widget-item"
+  },
+  {
     "fg": "list.activeSelectionForeground",
     "bg": "list.hoverBackground",
     "n": 1,
@@ -632,10 +674,10 @@
     "sel": ".agent-sessions-compact-new-button.monaco-button"
   },
   {
-    "fg": "descriptionForeground",
-    "bg": "input.background",
+    "fg": "icon.foreground",
+    "bg": "toolbar.hoverBackground",
     "n": 1,
-    "sel": ".automation-cron-caption"
+    "sel": ".customizations-panel-row-end>.customizations-panel-row-action.monaco-button:hover"
   },
   {
     "fg": "settings.textInputForeground",
@@ -654,18 +696,6 @@
     "bg": "agentsPanel.background",
     "n": 1,
     "sel": ".agent-sessions-get-started"
-  },
-  {
-    "fg": "editorGutter.commentGlyphForeground",
-    "bg": "editorGutter.commentRangeForeground",
-    "n": 1,
-    "sel": ".monaco-editor .line-numbers.agent-feedback-glyph.line-hover:before"
-  },
-  {
-    "fg": "foreground",
-    "bg": "agentFeedbackEditorWidget.background",
-    "n": 1,
-    "sel": ".agent-feedback-widget-item"
   },
   {
     "fg": "profileBadge.foreground",

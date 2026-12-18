@@ -367,6 +367,9 @@ function chrome(t) {
     'modernActivityBarItem.hoverForeground': fg,
     'modernPanel.border': line2,
     'modernSash.gripForeground': t.hc ? fg : faint,
+    'modernSideBar.background': elev,
+    'modernSideBar.foreground': t.sideText,
+    'modernSideBar.border': line2,
     'modernUI.shellBackground': ch,
     'modernUI.inactiveShellBackground': ch,
 
@@ -381,6 +384,7 @@ function chrome(t) {
     'sideBarTitle.background': elev,
     'sideBarTitle.foreground': legible(dim, elev, 4.5),
     'sideBarTitle.border': line,
+    'sideBarTitle.connectedTabsBorder': line2,
     'sideBarSectionHeader.background': elev,
     'sideBarSectionHeader.foreground': fg,
     'sideBarSectionHeader.border': line,
@@ -493,6 +497,7 @@ function chrome(t) {
     'panelTitle.activeForeground': fg,
     'panelTitle.inactiveForeground': legible(faint, elev, 3.2),
     'panelTitle.border': line,
+    'panelTitle.connectedTabsBorder': line2,
     'panelInput.border': line2,
     'panelSection.border': line,
     'panelSection.dropBackground': alphaOf(acc, 0.14),
@@ -896,6 +901,11 @@ function assistant(t) {
     'agentsPanel.background': elev,
     'agentsPanel.border': line,
     'agentsPanel.foreground': fg,
+    'agentsCIBanner.border': st.warn,
+    'agentsCIBanner.iconForeground': st.warn,
+    'agentsCIBanner.buttonBackground': st.warn,
+    'agentsCIBanner.buttonForeground': onColor(st.warn),
+    'agentsCIBanner.buttonHoverBackground': hoverOf(st.warn, 0.1),
     'agentsChatInput.background': field,
     'agentsChatInput.foreground': fg,
     'agentsChatInput.border': line2,
@@ -1752,7 +1762,7 @@ const HC_KEEPS = {
   'agentsActivityBar.border': "the docked activity bar of the Agents window sits inside the border of its pane, transparent as in VS Code's own high contrast defaults",
 };
 // borders whose colour says what happened keep the status colour the family gives them, as VS Code's HC defaults do
-const MEANING = /^(debugExceptionWidget\.border|editorUnicodeHighlight\.border|inlineEdit\.(modified|original)Border|mergeEditor\.conflict\.\w+\.border)$/;
+const MEANING = /^(agentsCIBanner\.border|debugExceptionWidget\.border|editorUnicodeHighlight\.border|inlineEdit\.(modified|original)Border|mergeEditor\.conflict\.\w+\.border)$/;
 
 function applyHighContrast(all, t) {
   const c = HC[t.hc];

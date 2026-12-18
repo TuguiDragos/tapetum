@@ -9,6 +9,8 @@ export const LEFT_UNSET = [
     why: 'set, VS Code draws it across the whole width under the tab strip and under the active tab too, so a connected tab never joins its editor; VS Code leaves it unset outside high contrast' },
   { key: 'activityBar.activeBackground', themes: 'all',
     why: 'set, VS Code paints it over the active item of the modern activity bar, whose own colour is modernActivityBarItem.activeBackground; the classic activity bar marks its active item with activityBar.activeBorder' },
+  { key: 'editorHoverWidget.linkForeground', themes: 'all',
+    why: 'set, VS Code paints every link of a hover in it, hovered or not, so textLink.activeForeground no longer marks the link under the pointer, and the links the chat customizations hover writes as text turn to the link colour; unset, hovers keep both link colours' },
 ];
 
 export const leftUnset = (uiTheme) => new Set(LEFT_UNSET.filter((u) => u.themes === 'all' || !uiTheme.startsWith('hc')).map((u) => u.key));
