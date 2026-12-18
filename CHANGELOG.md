@@ -1,5 +1,50 @@
 # Changelog
 
+## [1.1.7]
+
+VS Code 1.149 to 1.151 add 11 colour keys, for the banner above the chat input
+when the checks of a pull request fail, the side bars and connected tabs of the
+modern interface, and the links of a hover. 1.149 counts the changed lines in
+the changes list of the Agents window on a phone, so the colour of a modified
+file there is gone. Tapetum no longer has a site of its own.
+
+### Added
+
+**The keys of 1.149 to 1.151.** The banner of failing checks takes the family's
+warning colour for its border, its icon and its Fix Checks button, with the
+label and the hover of the warning item in the status bar. Until now every
+theme showed VS Code's own orange there, 15 dE from the family's warning colour
+on the median, and in 6 themes the button sank into the banner under 3:1; in
+the family colours the icon, the border and the button's edge clear 4.3 and
+its label 5.4 in all 58, and the deep audit checks them. In high contrast the
+border keeps the warning colour, as VS Code's own defaults do. The side bars
+and the connected tabs of the modern interface take the colours VS Code already
+falls back to in every theme, so nothing moves but the title of the chat
+welcome view in a side bar, which takes the side bar's text colour. The link
+colour of hovers stays unset: any value would also paint the hovered link and
+take away the colour `textLink.activeForeground` gives it. The registry is
+VS Code 1.151.0, identical on macOS, Linux and Windows, and every theme covers
+all 1010 keys it registers and has not deprecated, apart from those
+`tools/unset.mjs` leaves unset on purpose. The colour of a modified file in the
+changes list of the Agents window on a phone stays set for VSCodium, Positron,
+Devin and Kiro, which still paint it. Every theme was read again on the
+current VSCodium, Cursor, Devin, code-server, Positron, Kiro, Trae and
+Antigravity and on the last Void build, with 0 real problems on each; the 2
+keys VS Code Insiders 1.152 adds wait for the release that ships them.
+
+### Changed
+
+**The workflows run on the current releases.** `actions/setup-node` 7.2.0,
+`@vscode/test-electron` 4.0.0, ovsx 1.5.0 and vscode-textmate 9.4.1, the
+version VS Code 1.151 declares, which tokenizes the TypeScript sample the same.
+The package holds the same 65 files as before.
+
+### Removed
+
+**The site.** tapetum.tuguidragos.com is gone, and with it the `docs` folder,
+the Homepage link on the Marketplace and on Open VSX, and the line in the
+README that pointed to it.
+
 ## [1.1.6]
 
 VS Code 1.145 to 1.148 add 10 colour keys, for confetti, the agent sessions
