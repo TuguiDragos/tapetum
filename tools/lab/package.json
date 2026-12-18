@@ -3,6 +3,6 @@
   "private": true,
   "description": "Runs Tapetum's themes in an isolated editor and measures the pixels it paints.",
   "dependencies": {
-    "playwright-core": "1.63.0"
+    "playwright-core": "1.66.1"
   }
 }
