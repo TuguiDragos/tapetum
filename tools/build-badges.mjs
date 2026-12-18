@@ -7,8 +7,11 @@ const OUT = path.join(HERE, '..', 'readme-assets');
 const PUBLISHER = 'tuguidragos';
 const NAME = 'tapetum';
 
+const ICON = '#FFFFFF';
+const LABEL = '73747D';
+
 const line = (d, width = 1.6) =>
-  `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  `<path d="${d}" fill="none" stroke="${ICON}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 const GLYPHS = {
   box: line('M6 1.7 10.2 4v4.6L6 10.9 1.8 8.6V4z') + line('M1.8 4 6 6.3l4.2-2.3M6 6.3v4.6', 1.3),
@@ -83,17 +86,17 @@ fs.mkdirSync(OUT, { recursive: true });
 const badges = {
   'badge-vscode.json': {
     schemaVersion: 1,
-    label: 'VS Code installs',
-    message: compact(installs),
-    color: '161826',
-    labelColor: '161826',
+    label: 'VS Code Marketplace',
+    message: `${compact(installs)} installs`,
+    color: '776DB3',
+    labelColor: LABEL,
   },
   'badge-openvsx.json': {
     schemaVersion: 1,
-    label: 'Open VSX downloads',
-    message: compact(downloads),
-    color: '161826',
-    labelColor: '161826',
+    label: 'Open VSX',
+    message: `${compact(downloads)} downloads`,
+    color: '338184',
+    labelColor: LABEL,
   },
 };
 

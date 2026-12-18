@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "label": "VS Code installs",
-  "message": "200",
-  "color": "161826",
-  "labelColor": "161826"
+  "label": "VS Code Marketplace",
+  "message": "200 installs",
+  "color": "776DB3",
+  "labelColor": "73747D"
 }
